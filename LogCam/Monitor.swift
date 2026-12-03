@@ -40,7 +40,12 @@ final class MonitorRenderer {
     }
 
     private static func makeLUT(device: MTLDevice, size n: Int, values: [Float16]) -> MTLTexture? {
-        let d = MTLTextureDescriptor.texture3DDescriptor(pixelFormat: .rgba16Float, width: n, height: n, depth: n, mipmapped: false)
+        let d = MTLTextureDescriptor()
+        d.textureType = .type3D
+        d.pixelFormat = .rgba16Float
+        d.width = n
+        d.height = n
+        d.depth = n
         d.usage = .shaderRead
         guard let t = device.makeTexture(descriptor: d) else { return nil }
         values.withUnsafeBytes { raw in

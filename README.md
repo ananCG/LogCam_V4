@@ -1,4 +1,4 @@
-LogCam v0.5
+LogCam v0.5.1
 
 Build: push to GitHub, run the "Build IPA" workflow, download the LogCam-ipa artifact.
 Install: Sideloadly or AltStore with a free Apple ID, re-sign every 7 days.
